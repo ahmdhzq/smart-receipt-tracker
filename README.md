@@ -6,7 +6,7 @@ recognised, and save it. Everything stays on the phone: no account, no server, n
 ![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)
 ![UI](https://img.shields.io/badge/UI-XML%20Views%20%2B%20Material%203-0B6E4F)
-![OCR](https://img.shields.io/badge/OCR-ML%20Kit%20(on--device)-4285F4)
+![OCR](https://img.shields.io/badge/OCR-Google%20ML%20Kit%20(on--device)-4285F4?logo=google&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-96%20unit%20%2B%2010%20Espresso-0B6E4F)
 
 > 🇮🇩 Dokumentasi lengkap berbahasa Indonesia (termasuk tabel pemenuhan syarat UTS): [README.id.md](README.id.md)
@@ -26,7 +26,7 @@ The UI is in Indonesian, with Rupiah formatting (`Rp 12.500`).</sub>
 
 | | |
 |---|---|
-| 📷 **Receipt scanning** | Take a photo or pick one from the gallery. ML Kit reads the text, and the app extracts the store, total, date and **each line item** (name, quantity, price). |
+| 📷 **Receipt scanning** | Take a photo or pick one from the gallery. **Google ML Kit** reads the text, and the app extracts the store, total, date and **each line item** (name, quantity, price). |
 | ✍️ **Review before saving** | Every field is editable and validated. Fields the OCR could not read are flagged. If the line items do not add up to the total, the app warns you and offers a one-tap fix. |
 | ⚡ **Quick add** | Type `kopi 25rb kemarin` on the Home screen and the form opens pre-filled (store, amount, date, guessed category). |
 | 📊 **Insights** | The Home card compares this month with the same period last month and shows the largest category. |
@@ -55,7 +55,7 @@ The UI is in Indonesian, with Rupiah formatting (`Rp 12.500`).</sub>
                 └─ weak read? ─► ImageEnhancer ────────┘   (contrast boost, re-read, keep the better result)
 ```
 
-1. **OCR:** ML Kit Text Recognition (bundled model, works offline) returns text blocks with bounding boxes.
+1. **OCR:** [Google ML Kit](https://developers.google.com/ml-kit) Text Recognition (bundled model, works offline) returns text blocks with bounding boxes.
 2. **Row grouping:** `RowGrouper` rebuilds table rows (name on the left, price on the right) from box positions.
 3. **Parsing:** `ReceiptParser` picks the total by keyword priority (`grand total` > `total` > `jumlah`) and ignores
    `subtotal`, `tunai`, `kembali`, `ppn`, etc. `ItemParser` extracts line items and skips noise such as phone numbers.
@@ -76,7 +76,7 @@ The UI is in Indonesian, with Rupiah formatting (`Rp 12.500`).</sub>
 | Language / UI | Kotlin 2.2, XML Views + ViewBinding, Material 3 (light theme, edge-to-edge) |
 | Architecture | Multiple Activities, `ViewModel` + `StateFlow`, Kotlin Coroutines, Repository over Room |
 | Persistence | Room 2.8 (schema v2, `expenses` + `expense_items` with cascade delete, migration v1 → v2) |
-| OCR | ML Kit Text Recognition 16 (bundled, on-device) |
+| OCR | **Google ML Kit** Text Recognition 16 (`com.google.mlkit:text-recognition`, bundled model, on-device) |
 | Intents | Explicit (with extras) between screens; implicit for camera, image picker, share text, share CSV, view photo |
 | Testing | JUnit 4 (96 tests), Espresso (10 tests) |
 | Build | AGP 9.4, Gradle 9.6, KSP, JDK 21, `minSdk 26`, `targetSdk 37` |
@@ -152,6 +152,23 @@ Last full run (19 Dec 2026): build OK, 96/96 unit tests passed, lint 0 errors (1
 - Learn from the user's corrections (store → category).
 - Duplicate-receipt warning.
 
-## Author
+## Credits
 
-Built by [ahmdhzq](https://github.com/ahmdhzq) as a midterm project for *Mobile Programming* (IF703), Universitas Siber Asia.
+**Team**
+
+| | Role |
+|---|---|
+| [ahmdhzq](https://github.com/ahmdhzq) | Developer and project owner |
+| [JForJEN](https://github.com/JForJEN) | Co-designer (concept and design, no code) |
+| [RenieraE](https://github.com/RenieraE) | Co-designer (concept and design, no code) |
+
+Built as a midterm project for *Mobile Programming* (IF703), Universitas Siber Asia.
+
+**Third-party technology**
+
+- **Text recognition is Google's.** The OCR engine is [Google ML Kit](https://developers.google.com/ml-kit)
+  Text Recognition, used as a bundled on-device library. This project wraps it (`OcrEngine`) and builds the receipt
+  parsing on top of its output; it does not include its own OCR model. ML Kit is provided by Google under its own
+  terms. This project is not affiliated with or endorsed by Google.
+- Android Jetpack (Room, ViewModel, Lifecycle, RecyclerView) and Material Components, from Google / AndroidX.
+- Plus Jakarta Sans typeface, licensed under the SIL Open Font License.

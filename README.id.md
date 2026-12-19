@@ -104,3 +104,17 @@ Alur data: `ScanActivity` → `ScanViewModel` (decode gambar → `OcrEngine` →
 6. Kategori ditebak dari kata kunci sederhana (bukan AI); catat cepat dan insight juga berbasis aturan/hitungan (bukan AI); toko yang tidak dikenal masuk "Lainnya" dan bisa diubah manual.
 7. Lint masih menyisakan saran `android.media.ExifInterface` (hanya dipakai di Android 8.0-8.1) dan beberapa saran naik versi library; sengaja tidak diubah agar tidak menambah risiko di akhir.
 8. Espresso mensyaratkan animasi perangkat dimatikan (`adb shell settings put global window_animation_scale 0`, juga `transition_animation_scale` dan `animator_duration_scale`); bila menyala, tes bisa gagal tidak menentu (pernah terjadi pada tes Undo).
+
+## Tim dan kredit
+
+| | Peran |
+|---|---|
+| [ahmdhzq](https://github.com/ahmdhzq) | Pengembang dan pemilik proyek |
+| [JForJEN](https://github.com/JForJEN) | Ikut merancang (konsep dan desain, tidak menulis kode) |
+| [RenieraE](https://github.com/RenieraE) | Ikut merancang (konsep dan desain, tidak menulis kode) |
+
+**Teknologi pihak ketiga:** pengenalan teks (OCR) memakai **[Google ML Kit](https://developers.google.com/ml-kit) Text Recognition**
+(`com.google.mlkit:text-recognition`, model ter-bundle, berjalan di perangkat). Proyek ini hanya membungkusnya (`OcrEngine`) dan
+membangun parser struk di atas hasilnya; tidak ada model OCR buatan sendiri. ML Kit milik Google dan tunduk pada ketentuannya sendiri;
+proyek ini tidak berafiliasi dengan atau didukung oleh Google. Selain itu: Android Jetpack (Room, ViewModel, Lifecycle, RecyclerView),
+Material Components, dan font Plus Jakarta Sans (SIL Open Font License).
