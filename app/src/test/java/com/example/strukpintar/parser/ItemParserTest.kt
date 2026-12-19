@@ -177,6 +177,19 @@ class ItemParserTest {
     }
 
     @Test
+    fun namaFileDenganTitikSalahBacaBukanNamaToko() {
+        // Foto uji nyata: OCR membaca "foto struk 7.jpg" sebagai "foto struk 7Jpg".
+        val r = ReceiptParser.parse("foto struk 7Jpg\nTOKO SINAR\nTotal 10.000")
+        assertEquals("Toko Sinar", r.storeName)
+        assertEquals(null, ReceiptParser.parse("IMG_2041\nTotal 10.000").storeName)
+    }
+
+    @Test
+    fun tokoFotocopyTetapDikenali() {
+        assertEquals("Fotocopy Jaya", ReceiptParser.parse("FOTOCOPY JAYA\nTotal 10.000").storeName)
+    }
+
+    @Test
     fun strukNyata_nomorHpAlamatDanDiskon() {
         // Teks persis dari foto struk uji (urutan baris seperti hasil RowGrouper).
         val r = ReceiptParser.parse(

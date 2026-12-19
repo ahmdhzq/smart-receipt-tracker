@@ -167,7 +167,9 @@ object ReceiptParser {
         RegexOption.IGNORE_CASE
     )
 
-    private val FILE_NAME = Regex("\\.(jpe?g|png|heic|webp|pdf)\\s*$", RegexOption.IGNORE_CASE)
+    // Nama berkas dari layar lain. OCR sering membaca titik jadi huruf ("7.jpg" -> "7Jpg"), jadi titik tidak diwajibkan.
+    private val FILE_NAME = Regex("(?:^|[\\s.,\\d])(jpe?g|png|heic|webp|pdf)\\s*$", RegexOption.IGNORE_CASE)
+    private val FILE_PREFIX = Regex("^(foto|gambar|screenshot|img|image)[\\s_-]*(struk|nota|receipt|\\d)", RegexOption.IGNORE_CASE)
 
     // Nomor HP ("08113336422", "0811-3336-422") sering menempel di baris nama toko dan bisa terbaca sebagai nominal.
     private val PHONE = Regex("(?<![\\d.,])0\\d{7,}(?!\\d)|(?<!\\d)08\\d{2}[\\s-]\\d{3,4}[\\s-]\\d{3,4}(?!\\d)")
@@ -195,7 +197,7 @@ object ReceiptParser {
         if (letters < 3) return false
         if (letters.toDouble() / line.length < 0.5) return false
         if (NOT_A_STORE.containsMatchIn(line)) return false
-        if (FILE_NAME.containsMatchIn(line)) return false // mis. teks "foto struk 7.jpg" dari layar lain
+        if (FILE_NAME.containsMatchIn(line) || FILE_PREFIX.containsMatchIn(line)) return false // mis. teks "foto struk 7.jpg" dari layar lain
         if (amountsIn(line).isNotEmpty()) return false
         if (parseDate(line) != null) return false
         return true
