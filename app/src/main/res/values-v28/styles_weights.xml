@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 28+: bobot huruf eksplisit. android:textFontWeight tidak ada di API 26-27, di sana berkas semibold dipakai apa adanya. -->
+<resources>
+    <style name="StrukPintar.Title" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.Material3.TitleMedium</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:textFontWeight">700</item>
+    </style>
+
+    <style name="StrukPintar.TitleSmall" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.Material3.TitleSmall</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:textFontWeight">700</item>
+    </style>
+
+    <style name="Widget.StrukPintar.Button" parent="Widget.Material3.Button">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:textFontWeight">700</item>
+    </style>
+
+    <style name="Widget.StrukPintar.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:textFontWeight">700</item>
+    </style>
+
+    <style name="Widget.StrukPintar.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:textFontWeight">700</item>
+    </style>
+
+    <style name="Widget.StrukPintar.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:textFontWeight">700</item>
+    </style>
+
+</resources>

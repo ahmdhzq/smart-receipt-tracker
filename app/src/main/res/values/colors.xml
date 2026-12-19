@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="brand_primary">#0B6E4F</color>
+    <color name="brand_on_primary">#FFFFFFFF</color>
+    <color name="brand_primary_container">#BDF0D8</color>
+    <color name="brand_on_primary_container">#00210F</color>
+    <!-- Palet netral kehijauan: tombol tonal, kartu, dan latar ikut serasi dengan warna utama (sebelumnya lavender bawaan). -->
+    <color name="brand_secondary">#4D6357</color>
+    <color name="brand_secondary_container">#D0E8D9</color>
+    <color name="brand_on_secondary_container">#0A1F14</color>
+    <color name="surface_base">#F6FBF6</color>
+    <color name="surface_variant">#DCE5DD</color>
+    <color name="on_surface_variant">#404943</color>
+    <color name="outline_base">#77817A</color>
+    <color name="outline_variant">#C3CBC4</color>
+    <color name="on_hero_muted">#CDEEDD</color>
+    <color name="surface_container_lowest">#FFFFFF</color>
+    <color name="surface_container_low">#F0F5F0</color>
+    <color name="surface_container">#EAEFEA</color>
+    <color name="surface_container_high">#E4E9E4</color>
+    <color name="surface_container_highest">#DFE4DF</color>
+    <color name="notice_bg">#FFF1D6</color>
+    <color name="notice_text">#4A3300</color>
+    <color name="swipe_delete_bg">#C62828</color>
+</resources>

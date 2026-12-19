@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Hanya tema terang (lihat StrukPintarApp). -->
+    <style name="Theme.StrukPintar" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/brand_on_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/brand_on_primary_container</item>
+        <item name="colorSecondary">@color/brand_secondary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/brand_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/brand_on_secondary_container</item>
+        <item name="android:colorBackground">@color/surface_base</item>
+        <item name="colorSurface">@color/surface_base</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorOutline">@color/outline_base</item>
+        <item name="colorOutlineVariant">@color/outline_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_container_highest</item>
+
+        <!-- Huruf merek: Plus Jakarta Sans lewat skala tipe Material (judul, isi, label ikut berganti). -->
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+
+        <!-- Sudut field dan komponen kecil 12dp, selaras dengan kartu. -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.StrukPintar.Small</item>
+        <item name="textInputStyle">@style/Widget.StrukPintar.TextInputLayout</item>
+        <item name="materialButtonStyle">@style/Widget.StrukPintar.Button</item>
+        <item name="toolbarStyle">@style/Widget.StrukPintar.Toolbar</item>
+    </style>
+
+    <style name="ShapeAppearance.StrukPintar.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="Widget.StrukPintar.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/surface_container_lowest</item>
+    </style>
+
+    <style name="Widget.StrukPintar.TextInputLayout.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxBackgroundColor">@color/surface_container_lowest</item>
+    </style>
+
+    <!-- android:fontFamily di tema MENIMPA font pada text appearance, jadi judul dan tombol diberi gaya langsung di elemennya
+         (gaya elemen berprioritas lebih tinggi daripada tema). Semibold = instance 700 dari Plus Jakarta Sans. -->
+    <style name="StrukPintar.Title" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.Material3.TitleMedium</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+    <style name="StrukPintar.TitleSmall" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.Material3.TitleSmall</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+
+    <!-- Satu baris insight di kartu ringkasan hijau: ikon kecil + teks pendek. -->
+    <style name="StrukPintar.InsightLine" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:drawableTint">@color/on_hero_muted</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodySmall</item>
+        <item name="android:textColor">@color/on_hero_muted</item>
+    </style>
+
+    <style name="Widget.StrukPintar.Button" parent="Widget.Material3.Button">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+    <style name="Widget.StrukPintar.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+    <style name="Widget.StrukPintar.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+    <style name="Widget.StrukPintar.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+
+    <style name="TextAppearance.StrukPintar.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Widget.StrukPintar.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/TextAppearance.StrukPintar.ToolbarTitle</item>
+    </style>
+</resources>

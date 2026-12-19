@@ -1,0 +1,106 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">StrukPintar</string>
+
+    <!-- Main -->
+    <string name="total_this_month">Total pengeluaran</string>
+    <string name="action_report">Laporan</string>
+    <string name="action_scan">Pindai Struk</string>
+    <string name="action_manual">Manual</string>
+    <string name="action_undo">Urungkan</string>
+    <string name="msg_saved">Transaksi disimpan</string>
+    <string name="transactions_count" tools:ignore="PluralsCandidate">%1$d transaksi</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="action_prev_month">Bulan sebelumnya</string>
+    <string name="action_next_month">Bulan berikutnya</string>
+    <string name="msg_deleted">%1$s dihapus</string>
+    <string name="empty_title">Belum ada transaksi bulan ini</string>
+    <string name="empty_desc">Pindai foto struk atau tambah manual untuk mulai mencatat pengeluaran.</string>
+
+    <!-- Catat cepat -->
+    <string name="quick_hint">Catat cepat: kopi 25rb</string>
+    <string name="quick_send">Buat transaksi dari catatan</string>
+    <string name="quick_error_amount">Nominal tidak ditemukan. Contoh: kopi 25rb, atau bayar listrik Rp 150.000.</string>
+    <string name="quick_notice">Diisi dari catatan cepat. Periksa nama, total, tanggal, dan kategori sebelum menyimpan.</string>
+
+    <!-- Review / form -->
+    <string name="title_review_manual">Tambah Transaksi</string>
+    <string name="title_review_scan">Periksa Hasil Pindai</string>
+    <string name="field_store">Nama toko</string>
+    <string name="field_total">Total</string>
+    <string name="field_date">Tanggal</string>
+    <string name="field_category">Kategori</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="error_store_empty">Nama toko wajib diisi</string>
+    <string name="error_total_empty">Total wajib diisi</string>
+    <string name="error_total_invalid">Total harus berupa angka lebih dari 0</string>
+    <string name="error_category_empty">Pilih salah satu kategori</string>
+    <string name="notice_total_missing">Total tidak terbaca dari struk. Silakan isi total secara manual.</string>
+    <string name="notice_some_missing">Bagian ini tidak terbaca: %1$s. Lengkapi secara manual.</string>
+    <string name="notice_check_result">Periksa kembali hasil pembacaan sebelum menyimpan.</string>
+
+    <!-- Scan -->
+    <string name="title_scan">Pindai Struk</string>
+    <string name="action_camera">Kamera</string>
+    <string name="action_gallery">Galeri</string>
+    <string name="action_ok">OK</string>
+    <string name="scan_placeholder_title">Siap memindai</string>
+    <string name="scan_placeholder">Ambil foto struk atau pilih dari galeri</string>
+    <string name="scan_loading">Membaca struk…</string>
+    <string name="scan_tip">Tips: letakkan struk di permukaan rata, pastikan cukup terang dan seluruh tulisan terlihat.</string>
+    <string name="desc_preview">Pratinjau foto struk</string>
+    <string name="error_no_camera">Aplikasi kamera tidak ditemukan. Gunakan tombol Galeri.</string>
+    <string name="error_scan_failed">Gagal membaca gambar. Coba foto ulang atau pilih gambar lain.</string>
+
+    <!-- Report -->
+    <string name="title_report">Laporan Bulanan</string>
+    <string name="report_empty">Belum ada pengeluaran bulan ini.\nTambahkan transaksi untuk melihat laporan.</string>
+    <string name="action_share">Bagikan</string>
+    <string name="share_subject">Laporan Pengeluaran %1$s</string>
+    <string name="share_chooser">Bagikan laporan lewat</string>
+
+    <!-- Item belanja -->
+    <string name="title_review_edit">Ubah Transaksi</string>
+    <string name="title_detail">Rincian Transaksi</string>
+    <string name="action_edit">Ubah</string>
+    <string name="items_section">Item belanja</string>
+    <string name="action_add_item">Tambah item</string>
+    <string name="action_remove_item">Hapus item</string>
+    <string name="action_use_items_total">Pakai jumlah item sebagai total</string>
+    <string name="field_item_name">Nama item</string>
+    <string name="field_item_qty">Qty</string>
+    <string name="error_item_name">Nama item wajib diisi</string>
+    <string name="error_item_qty">Qty tidak valid</string>
+    <string name="error_item_amount">Jumlah harga wajib diisi (tidak boleh 0)</string>
+    <string name="item_discount_label">Potongan harga</string>
+    <string name="items_match">Jumlah item %1$s sesuai dengan total ✓</string>
+    <string name="items_sum_only">Jumlah item %1$s. Total belum diisi.</string>
+    <string name="items_mismatch">Jumlah item %1$s tidak sama dengan total %2$s (selisih %3$s). Periksa hasil pindai.</string>
+    <string name="notice_items_found" tools:ignore="PluralsCandidate">Terbaca %1$d item belanja, periksa juga nama dan harganya.</string>
+    <string name="notice_no_items">Item belanja tidak terbaca; Anda bisa menambahkannya manual.</string>
+    <string name="items_title_count">Item belanja (%1$d)</string>
+    <string name="detail_no_items">Tidak ada rincian item untuk transaksi ini.\nGunakan Ubah untuk menambahkannya.</string>
+    <string name="items_hint_tap">Ketuk item untuk mengubah, ikon sampah untuk menghapus.</string>
+    <string name="title_edit_item">Ubah item</string>
+    <string name="field_item_amount_total">Jumlah harga</string>
+    <string name="detail_sum_match">Jumlah item %1$s • sesuai total ✓</string>
+    <string name="detail_sum_diff">Jumlah item %1$s • selisih %2$s dari total</string>
+
+    <!-- Ekspor CSV -->
+    <string name="action_export">Ekspor CSV</string>
+    <string name="export_title">Ekspor ke CSV</string>
+    <string name="export_month">Bulan %1$s</string>
+    <string name="export_all">Semua transaksi</string>
+    <string name="export_empty">Tidak ada transaksi untuk diekspor.</string>
+    <string name="export_failed">Gagal membuat file CSV.</string>
+    <string name="export_chooser">Kirim file CSV lewat</string>
+    <string name="export_subject">StrukPintar - %1$s</string>
+
+    <!-- Foto struk di form, petunjuk field -->
+    <string name="receipt_photo_title">Foto struk</string>
+    <string name="receipt_photo_hint">Ketuk untuk membuka dan memperbesar, lalu bandingkan dengan isian di bawah.</string>
+    <string name="desc_receipt_thumb">Foto struk hasil pindai</string>
+    <string name="error_no_viewer">Tidak ada aplikasi untuk membuka gambar.</string>
+    <string name="helper_unread">Tidak terbaca dari struk, mohon isi.</string>
+    <string name="error_no_text">Tidak ada tulisan yang terbaca. Foto ulang dari lebih dekat dan dengan cahaya lebih terang.</string>
+</resources>

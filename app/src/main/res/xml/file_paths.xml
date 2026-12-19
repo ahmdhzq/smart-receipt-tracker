@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Foto kamera + pratinjau struk: cache/images/, dibagikan lewat FileProvider (kamera, penampil gambar). -->
+    <cache-path name="images" path="images/" />
+    <!-- File CSV hasil ekspor: cache/exports/, dibagikan lewat ACTION_SEND. -->
+    <cache-path name="exports" path="exports/" />
+</paths>
